@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Habit Tracker</title>
+    <link rel="icon" type="image/x-icon" href="../icon1.png">
+    <link href="https://fonts.cdnfonts.com/css/junior-student" rel="stylesheet">           
+</head>
+<body>
+    <!--TITLE AND SUBTITLE WTF IS HAPPENING-->
+    <h1 id="title">Month</h1>
+    <h2 id="subtitle">Monthly Habit Tracker</h2>
+
+    <!--CALENDAR AREA-->
+    <div id="calenderContainer">
+        <div id="calendarDiv">
+            <div id="calendarHeading">
+                <p id="habitTitle">My New Habit</p>
+                <p id="totalDays">0/31</p>
+            </div>
+            <div id="calendarContent">
+                <div id="tracker">
+                    <div class="days">
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                    </div>
+                    <div class="days">
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                    </div>
+                    <div class="days">
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                    </div>
+                    <div class="days">
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                    </div>
+                    <div class="days">
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                        <div class="day">1</div>
+                   
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <button id="resetButton">Reset Button</Button>
+</body>
+
+<style>
+    body{
+      background-image: url("studioghibli.png");
+      background-size: 1000px;
+     /* background-color: rgb(255, 227, 227);*/
+      background-blend-mode: soft-light;
+      text-align:center;
+      font-family: "Junior Student", sans-serif;
+    }
+
+    #title{
+        margin-top:100px;
+        line-height:10px;
+        font-size: 100px;
+
+    }
+
+    #subtitle{
+        opacity: 0.7; 
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    #calendarContainer{
+        display:flex;
+        justify-content: center;
+    }
+
+    #calendarDiv{
+        background-color: azure;
+        border-radius: 10px 10px 20px 20px;
+        margin: auto;
+        align-content: center;
+        text-align:center;
+    }
+
+    #calendarHeading {
+        display:flex;
+        justify-content: space-between;
+        border-radius: 10px 10px 0px 0px;
+        border: 2px solid black;
+        padding: 0px 20px;
+        font-size: 20px;
+        background-color: bisque;
+        line-height: 0px;
+    }
+    
+    #calendarContent {
+        padding: 20px;
+        border: 2px solid rgb(167, 143, 117);
+    }
+
+    .days{
+        display:flex;
+
+    }
+
+    .day {
+        width: 200px;
+        margin: 3px;
+        padding: 10px;
+        font-size: 15px;
+        text-align:center;
+        border-radius: 20px;
+     /*  border:2px solid black;*/
+     /*  background-color:rgb(150, 125, 97); */
+    }
+
+
+
+</style>
+
+<script>
+    /* GET THE DATE */
+    var date = new Date(); //create an instance of a Date object
+    console.log(date); // print the date to the console 
+
+    /*EXTRACT THE CURRENT DATE INFO */
+    var currentMonth = date.getMonth();
+    var currentDay = date.getDay();
+    var currentDate = date.getDate();
+    var currentYear = date.getFullYear();
+
+    console.log("The current month is " + currentMonth);  // current month - 1
+    console.log("The current weekday is " + currentDay);  //day of the week
+    console.log("The current date is " + currentDate);  // current date/number
+    console.log("The current year is " + currentYear); // current year
+
+    /*IMPORTANT DATE INFO */ 
+    var months = [
+        "❆ January", //0
+        "♡ February", //1
+        "❀ March", //2
+        "𓆏 April", //3
+        "🌻˚ May", //4 <- current
+        "☼ June", //5
+        "𖤓 July", //6
+        "🏖️ August", //7
+        "⸙ September", //8
+        "🕷˙ October", //9
+        "🧣 November", //10
+        "⛄ December", //11
+    ];
+  
+    /* SET THE CORRECT MONTH */
+    var title = document.getElementById("title"); // reference to the title
+    title.innerHTML =  months[currentMonth]; //change the month
+
+    /* UPDATE THE CALENDAR INFO */
+    var habitTitle = document.getElementById("habitTitle"); // reference to  
+    habitTitle.onclick = function () {
+
+        //ask a question & save the answer to "habits"
+        let habits = prompt("Whats your habit", habitTitle.innerHTML);
+        if(habits.length === 0 ){ //if they didn't type anything
+            habitTitle.innerHTML = "Click to set your habit";
+        }else{ //update the habit to show what they typed
+            habitTitle.innerHTML = habits;
+        }
+
+    }
+
+    /* SET THE TOTAL DAYS */ 
+    var daysInTheMonthList = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    var daysInThisMonth = daysInTheMonthList[currentMonth];
+    // Ex. 5th index => 6th month => June => 30 days
+
+    var daysCompleted = 0;
+    var totalDays = document.getElementById("totalDays"); //reference to
+    totalDays.innerHTML = "0/" + daysInThisMonth; //update the fraction
+
+    /* SETUP THE CALENDAR DAYS */ 
+    var dayCount = 0;
+    var rowCount = 0;
+    var days = document.getElementsByClassName("days"); // store a list
+    for( var i=0; i< days.length; i++ ){ //search each row one by one
+        var day = days[rowCount].getElementsByClassName("day"); //temporarily
+        for ( var j=0; j < day.length; j ++){ //grab a column one by one
+
+            // add a border to the current date
+            if(dayCount == currentDate - 1){
+                day[j].setAttribute("style","color:rgb(150, 125, 97);");
+                day[j].setAttribute("style","border:2px solid black");
+            }
+
+            //update the correct date number and id and hide any excess numbers
+            if (dayCount < daysInThisMonth) {
+                day[j].innerHTML = dayCount + 1;
+                day[j].setAttribute("id", "day" + (dayCount + 1));
+                dayCount++; //repeat for every day
+            } else {
+                day[j].innerHTML = "";
+                day[j].setAttribute("style", "background-color:azure");
+            }
+        }
+        rowCount++; // repeat for every row
+    }
+
+/* INITIALIZE COMPLETED ARRAY */ 
+    var completed = new Array(31);
+    for(var i = 0; i < dayCount; i++) {
+        var tempString =
+          "" + (currentMonth + 1) + "-" + (i + 1) + "-" + currentYear;
+        console.log("storing date: " + tempString);
+        var tempDay = localStorage.getItem(tempString);
+        console.log(tempDay);
+        if(tempDay == null || tempDay == "false"){
+           localStorage.setItem(tempString, "false");
+        } else if (tempDay == "true") {
+            daysCompleted++;
+        }
+        totalDays.innerHTML = daysCompleted + "/" + daysInThisMonth;
+    }
+
+    console.log("completed array: " + completed);
+    console.log("total days completed: " + daysCompleted);
+
+    /*CHECK STORAGE AND UPDATE COMPLETED ARRAY */ 
+
+    for(var i = 0; i < currentDate; i++) {
+        var tempString =
+        "" + (currentMonth + 1) + "-" + (i + 1) + "-" + currentYear;
+        console.log(tempString);
+
+        var chosenDay = localStorage.getItem(tempString);
+        console.log(i + 1 + ": " + chosenDay);
+        var chosenDayDiv = document.getElementById("day" + (i + 1));
+        if(chosenDay === "true") {
+            chosenDayDiv.style.backgroundColor = "rgb(150, 125, 97)";
+        } else if (chosenDay === "false") {
+            chosenDayDiv.style.backgroundColor = "azure";
+        }
+    }
+   
+     /* UPDATE COMPLETED ON CALENDAR*/
+     var dayDivs = document.querySelectorAll(".day");
+    for (var i=0; i<currentDate;i++){
+        dayDivs[i].onclick = function (e) {
+            var num = e.target.innerText;
+            var selectedDate = document.getElementById(e.target.id);
+            var storageString =
+              "" + (currentMonth + 1) + "-" + num + "-" + currentYear;
+
+            if (localStorage.getItem(storageString) === "false"){
+                selectedDate.style.backgroundColor = "rgb(150, 125, 97)";
+                localStorage.setItem(storageString, true);
+                daysCompleted++;
+
+            }else if(localStorage.getItem(storageString) === "true"){
+                 selectedDate.style.backgroundColor = "azure";
+                localStorage.setItem(storageString, false);
+                daysCompleted--;
+            }
+
+            totalDays.innerHTML = daysCompleted + "/" + dayCount;
+            console.log(daysCompleted, currentDate);
+            if(daysCompleted === currentDate){
+                alert("Great Progress!");
+            }
+        }
+    }
+
+     /* RESET BUTTON */
+     var resetButton = document.getElementById("resetButton");
+    resetButton.onclick = function () {
+      for (var i = 0; i < dayCount; i ++) {
+        var tempStrings = 
+          "" + (currentMonth + 1) + "-" + (i + 1) + "-" + currentYear;
+        console.log(tempStrings);
+        localStorage.setItem(tempStrings, "false");
+        var curDay = document.getElementById("day" + (i + 1));
+        curDay.style.backgroundColor = "azure";
+      }
+      daysCompleted = 0;
+      totalDays.innerHTML = daysCompleted + "/" + daysInThisMonth;
+    };
+</script>
+</html>
